@@ -4,11 +4,23 @@ Map of spring_cloud_active_deployments, attributes below
 Required:
     - deployment_name
     - spring_cloud_app_id
+Optional:
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
     deployment_name     = string
     spring_cloud_app_id = string
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
